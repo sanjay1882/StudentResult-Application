@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Result</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .profile {
+      margin-bottom: 20px;
+    }
+
+    .profile p {
+      margin: 6px 0;
+      font-size: 16px;
+      color: #444;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #0078D4;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .status-pass {
+      color: green;
+      font-weight: bold;
+    }
+
+    .status-fail {
+      color: red;
+      font-weight: bold;
+    }
+
+    .cgpa {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: right;
+      color: #333;
+    }
+    .Nodata{
+    text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Exam Result</h1>
+  {%if data%}
+    <div class="profile">
+      <p><strong>Name:</strong >{{student.name}}</p>
+      <p><strong>College:</strong> {{student.college}}</p>
+      <p><strong>Reg No:</strong> {{student.registration_number}}</p>
+      <p><strong>Date of Birth:</strong> {{student.date_of_birth}}</p>
+      <p><strong>Semester:</strong> {{student.semester}}</p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Subject Code</th>
+          <th>Subject Name</th>
+          <th>Grade</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%for result in results%}
+
+
+        <tr>
+          <td>{{result.subject_code}}</td>
+          <td>{{result.subject_name}}</td>
+          <td>{{result.grade}}</td>
+          <td class="status-pass">{{result.status}}</td>
+        </tr>
+      {% endfor %}
+
+      </tbody>
+    </table>
+
+    <div class="cgpa">
+      Overall CGPA: {{cgpa}}
+    </div>
+{%else%}
+    <center><div class="Nodata">No data Found</div></center>
+{%endif%}
+
+  </div>
+</body>
+</html>
